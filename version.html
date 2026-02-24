@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>版本管理 - 接口管理平台</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#4080FF',
+            success: '#00B42A',
+            warning: '#FF7D00',
+            danger: '#F53F3F',
+            info: '#86909C',
+            light: '#F2F3F5',
+            dark: '#1D2129',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-4 border-primary;
+      }
+      .card-shadow {
+        @apply shadow-sm hover:shadow-md transition-shadow duration-300;
+      }
+      .btn-primary {
+        @apply bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors duration-300;
+      }
+      .btn-secondary {
+        @apply bg-white text-primary border border-primary px-4 py-2 rounded-md hover:bg-primary/5 transition-colors duration-300;
+      }
+      .btn-outline {
+        @apply bg-white text-dark border border-gray-300 px-4 py-2 rounded-md hover:bg-gray-50 transition-colors duration-300;
+      }
+      .form-input {
+        @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
+      }
+      .form-label {
+        @apply block text-sm font-medium text-dark mb-1;
+      }
+      .badge {
+        @apply px-2 py-1 text-xs rounded-full;
+      }
+      .badge-success {
+        @apply bg-success/10 text-success;
+      }
+      .badge-warning {
+        @apply bg-warning/10 text-warning;
+      }
+      .badge-danger {
+        @apply bg-danger/10 text-danger;
+      }
+      .badge-info {
+        @apply bg-info/10 text-info;
+      }
+      .version-tag {
+        @apply px-3 py-1 bg-gray-50 border border-gray-200 rounded-full text-sm font-medium;
+      }
+      .version-tag-active {
+        @apply bg-primary/10 border-primary text-primary;
+      }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen flex flex-col">
+  <!-- 顶部导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
+          <i class="fa fa-rocket text-white"></i>
+        </div>
+        <h1 class="text-xl font-semibold text-dark">接口管理平台</h1>
+      </div>
+      <div class="flex items-center space-x-6">
+        <div class="relative">
+          <button class="flex items-center space-x-1 text-info hover:text-primary transition-colors">
+            <i class="fa fa-bell-o"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-danger rounded-full flex items-center justify-center text-white text-xs">3</span>
+          </button>
+        </div>
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+            <i class="fa fa-user text-info"></i>
+          </div>
+          <span class="text-sm font-medium">管理员</span>
+          <i class="fa fa-angle-down text-xs text-info"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- 侧边栏 -->
+    <aside class="w-64 bg-white shadow-sm flex-shrink-0 overflow-y-auto">
+      <nav class="py-4">
+        <div class="px-4 mb-2 text-xs font-semibold text-info uppercase tracking-wider">
+          主导航
+        </div>
+        <ul>
+          <li>
+            <a href="index.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-dashboard w-5 mr-3"></i>
+              <span>仪表盘</span>
+            </a>
+          </li>
+          <li>
+            <a href="monitor.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-line-chart w-5 mr-3"></i>
+              <span>接口监控</span>
+            </a>
+          </li>
+          <li>
+            <a href="docs.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-file-text-o w-5 mr-3"></i>
+              <span>接口文档</span>
+            </a>
+          </li>
+          <li>
+            <a href="debug.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-bug w-5 mr-3"></i>
+              <span>接口调试</span>
+            </a>
+          </li>
+
+        </ul>
+        
+
+      </nav>
+    </aside>
+
+    <!-- 内容区域 -->
+    <main class="flex-1 overflow-y-auto bg-gray-50 p-6">
+      <!-- 版本管理页面 -->
+      <div id="version-management" class="space-y-6">
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold text-dark">版本管理</h2>
+          <div class="flex items-center space-x-2">
+            <button class="btn-outline text-sm">
+              <i class="fa fa-upload mr-1"></i> 导入版本
+            </button>
+            <button class="btn-primary text-sm">
+              <i class="fa fa-plus mr-1"></i> 新建版本
+            </button>
+          </div>
+        </div>
+
+        <!-- 版本列表 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <h3 class="text-base font-medium text-dark mb-4">接口版本列表</h3>
+          <div class="space-y-4">
+            <!-- 版本 1.0.0 -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="bg-gray-50 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="version-tag version-tag-active">v1.0.0</span>
+                  <h4 class="font-medium text-dark">正式版</h4>
+                  <span class="badge badge-success">当前版本</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm text-info">创建于: 2026-01-01</span>
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-edit mr-1"></i> 编辑
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-eye mr-1"></i> 查看
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-download mr-1"></i> 导出
+                  </button>
+                </div>
+              </div>
+              <div class="p-4">
+                <p class="text-sm text-info mb-3">版本描述: 初始正式版本，包含认证、用户管理、商品管理、订单管理和支付接口等核心功能。</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-info">认证接口</span>
+                  <span class="badge badge-info">用户管理</span>
+                  <span class="badge badge-info">商品管理</span>
+                  <span class="badge badge-info">订单管理</span>
+                  <span class="badge badge-info">支付接口</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 版本 1.0.1 -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="bg-gray-50 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="version-tag">v1.0.1</span>
+                  <h4 class="font-medium text-dark">补丁版本</h4>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm text-info">创建于: 2026-01-15</span>
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-edit mr-1"></i> 编辑
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-eye mr-1"></i> 查看
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-download mr-1"></i> 导出
+                  </button>
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-arrow-up mr-1"></i> 设为当前
+                  </button>
+                </div>
+              </div>
+              <div class="p-4">
+                <p class="text-sm text-info mb-3">版本描述: 修复了部分接口的参数验证问题，优化了响应时间。</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-info">认证接口</span>
+                  <span class="badge badge-info">用户管理</span>
+                  <span class="badge badge-info">订单管理</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 版本 1.1.0-beta -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="bg-gray-50 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="version-tag">v1.1.0-beta</span>
+                  <h4 class="font-medium text-dark">测试版本</h4>
+                  <span class="badge badge-warning">测试中</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm text-info">创建于: 2026-02-01</span>
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-edit mr-1"></i> 编辑
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-eye mr-1"></i> 查看
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-download mr-1"></i> 导出
+                  </button>
+                </div>
+              </div>
+              <div class="p-4">
+                <p class="text-sm text-info mb-3">版本描述: 新增了批量操作接口，优化了接口文档结构，增加了更多的错误码说明。</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-info">认证接口</span>
+                  <span class="badge badge-info">用户管理</span>
+                  <span class="badge badge-info">商品管理</span>
+                  <span class="badge badge-info">订单管理</span>
+                  <span class="badge badge-info">批量操作</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 版本 2.0.0-dev -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="bg-gray-50 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="version-tag">v2.0.0-dev</span>
+                  <h4 class="font-medium text-dark">开发版本</h4>
+                  <span class="badge badge-info">开发中</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm text-info">创建于: 2026-02-05</span>
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-edit mr-1"></i> 编辑
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-eye mr-1"></i> 查看
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-download mr-1"></i> 导出
+                  </button>
+                </div>
+              </div>
+              <div class="p-4">
+                <p class="text-sm text-info mb-3">版本描述: 重构了接口架构，优化了性能，增加了更多的安全特性。</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-info">认证接口</span>
+                  <span class="badge badge-info">用户管理</span>
+                  <span class="badge badge-info">商品管理</span>
+                  <span class="badge badge-info">订单管理</span>
+                  <span class="badge badge-info">支付接口</span>
+                  <span class="badge badge-info">安全特性</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 版本对比 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-medium text-dark">版本对比</h3>
+            <button class="btn-primary text-sm">
+              <i class="fa fa-exchange mr-1"></i> 对比版本
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label">版本 A</label>
+              <select class="form-input">
+                <option>v1.0.0 (当前版本)</option>
+                <option>v1.0.1</option>
+                <option>v1.1.0-beta</option>
+                <option>v2.0.0-dev</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">版本 B</label>
+              <select class="form-input">
+                <option>v1.0.0 (当前版本)</option>
+                <option selected>v1.0.1</option>
+                <option>v1.1.0-beta</option>
+                <option>v2.0.0-dev</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-4 p-4 border border-gray-200 rounded-lg bg-gray-50">
+            <h4 class="text-sm font-medium text-dark mb-3">版本差异</h4>
+            <div class="space-y-3">
+              <div class="flex items-start">
+                <div class="w-1 bg-success rounded-full mr-3 mt-1"></div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark">修复了认证接口的参数验证问题</h5>
+                  <p class="text-xs text-info mt-1">修复了用户名和密码的验证规则，增加了更详细的错误提示。</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-1 bg-success rounded-full mr-3 mt-1"></div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark">优化了用户管理接口的响应时间</h5>
+                  <p class="text-xs text-info mt-1">通过缓存机制和数据库查询优化，减少了接口响应时间约30%。</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="w-1 bg-success rounded-full mr-3 mt-1"></div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark">修复了订单管理接口的状态更新问题</h5>
+                  <p class="text-xs text-info mt-1">修复了订单状态更新时的并发问题，确保状态更新的一致性。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 版本发布计划 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <h3 class="text-base font-medium text-dark mb-4">版本发布计划</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead>
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">版本号</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">版本类型</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">计划发布日期</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">状态</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">描述</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">操作</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-4 py-3 text-sm font-medium text-dark">v1.0.1</td>
+                  <td class="px-4 py-3 text-sm text-info">补丁版本</td>
+                  <td class="px-4 py-3 text-sm text-info">2026-01-15</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">已发布</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">修复部分接口的参数验证问题，优化响应时间</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="#" class="text-primary hover:underline">查看</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm font-medium text-dark">v1.1.0</td>
+                  <td class="px-4 py-3 text-sm text-info">功能版本</td>
+                  <td class="px-4 py-3 text-sm text-info">2026-02-15</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-warning">测试中</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">新增批量操作接口，优化接口文档结构</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="#" class="text-primary hover:underline">查看</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm font-medium text-dark">v2.0.0</td>
+                  <td class="px-4 py-3 text-sm text-info">重大版本</td>
+                  <td class="px-4 py-3 text-sm text-info">2026-03-30</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-info">开发中</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">重构接口架构，优化性能，增加安全特性</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="#" class="text-primary hover:underline">查看</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm font-medium text-dark">v2.1.0</td>
+                  <td class="px-4 py-3 text-sm text-info">功能版本</td>
+                  <td class="px-4 py-3 text-sm text-info">2026-05-15</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-info">规划中</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">新增更多高级功能，优化用户体验</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="#" class="text-primary hover:underline">查看</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

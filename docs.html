@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>接口文档 - 接口管理平台</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#4080FF',
+            success: '#00B42A',
+            warning: '#FF7D00',
+            danger: '#F53F3F',
+            info: '#86909C',
+            light: '#F2F3F5',
+            dark: '#1D2129',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-4 border-primary;
+      }
+      .card-shadow {
+        @apply shadow-sm hover:shadow-md transition-shadow duration-300;
+      }
+      .btn-primary {
+        @apply bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors duration-300;
+      }
+      .btn-secondary {
+        @apply bg-white text-primary border border-primary px-4 py-2 rounded-md hover:bg-primary/5 transition-colors duration-300;
+      }
+      .btn-outline {
+        @apply bg-white text-dark border border-gray-300 px-4 py-2 rounded-md hover:bg-gray-50 transition-colors duration-300;
+      }
+      .form-input {
+        @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
+      }
+      .form-label {
+        @apply block text-sm font-medium text-dark mb-1;
+      }
+      .badge {
+        @apply px-2 py-1 text-xs rounded-full;
+      }
+      .badge-success {
+        @apply bg-success/10 text-success;
+      }
+      .badge-warning {
+        @apply bg-warning/10 text-warning;
+      }
+      .badge-danger {
+        @apply bg-danger/10 text-danger;
+      }
+      .badge-info {
+        @apply bg-info/10 text-info;
+      }
+      .code-block {
+        @apply bg-gray-50 border border-gray-200 rounded-md p-4 overflow-x-auto text-sm font-mono;
+      }
+      .api-path {
+        @apply bg-gray-50 px-4 py-2 rounded-md text-sm font-medium text-primary;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen flex flex-col">
+  <!-- 顶部导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
+          <i class="fa fa-rocket text-white"></i>
+        </div>
+        <h1 class="text-xl font-semibold text-dark">接口管理平台</h1>
+      </div>
+      <div class="flex items-center space-x-6">
+        <div class="relative">
+          <button class="flex items-center space-x-1 text-info hover:text-primary transition-colors">
+            <i class="fa fa-bell-o"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-danger rounded-full flex items-center justify-center text-white text-xs">3</span>
+          </button>
+        </div>
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+            <i class="fa fa-user text-info"></i>
+          </div>
+          <span class="text-sm font-medium">管理员</span>
+          <i class="fa fa-angle-down text-xs text-info"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- 侧边栏 -->
+    <aside class="w-64 bg-white shadow-sm flex-shrink-0 overflow-y-auto">
+      <nav class="py-4">
+        <div class="px-4 mb-2 text-xs font-semibold text-info uppercase tracking-wider">
+          主导航
+        </div>
+        <ul>
+          <li>
+            <a href="index.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-dashboard w-5 mr-3"></i>
+              <span>仪表盘</span>
+            </a>
+          </li>
+          <li>
+            <a href="monitor.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-line-chart w-5 mr-3"></i>
+              <span>接口监控</span>
+            </a>
+          </li>
+          <li>
+            <a href="error-list.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-exclamation-triangle w-5 mr-3 text-danger"></i>
+              <span>异常列表</span>
+            </a>
+          </li>
+          <li>
+            <a href="docs.html" class="sidebar-item-active flex items-center px-4 py-3 text-sm">
+              <i class="fa fa-file-text-o w-5 mr-3"></i>
+              <span>接口文档</span>
+            </a>
+          </li>
+          <li>
+            <a href="debug.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-bug w-5 mr-3"></i>
+              <span>接口调试</span>
+            </a>
+          </li>
+
+        </ul>
+        
+
+      </nav>
+    </aside>
+
+    <!-- 内容区域 -->
+    <main class="flex-1 overflow-y-auto bg-gray-50 p-6">
+      <!-- 接口文档页面 -->
+      <div id="api-docs" class="space-y-6">
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold text-dark">接口文档</h2>
+          <div class="flex items-center space-x-2">
+            <button class="btn-outline text-sm">
+              <i class="fa fa-upload mr-1"></i> 导入
+            </button>
+            <button class="btn-primary text-sm">
+              <i class="fa fa-plus mr-1"></i> 新建接口
+            </button>
+          </div>
+        </div>
+
+        <!-- 接口分类 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-medium text-dark">接口分类</h3>
+            <button class="text-primary hover:underline text-sm">
+              <i class="fa fa-plus mr-1"></i> 添加分类
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="bg-primary/10 rounded-lg p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-medium text-primary">认证接口</h4>
+                <p class="text-xs text-info mt-1">8 个接口</p>
+              </div>
+              <i class="fa fa-lock text-primary"></i>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center justify-between hover:bg-gray-100 transition-colors">
+              <div>
+                <h4 class="font-medium text-dark">用户管理</h4>
+                <p class="text-xs text-info mt-1">12 个接口</p>
+              </div>
+              <i class="fa fa-user text-info"></i>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center justify-between hover:bg-gray-100 transition-colors">
+              <div>
+                <h4 class="font-medium text-dark">商品管理</h4>
+                <p class="text-xs text-info mt-1">15 个接口</p>
+              </div>
+              <i class="fa fa-shopping-bag text-info"></i>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center justify-between hover:bg-gray-100 transition-colors">
+              <div>
+                <h4 class="font-medium text-dark">订单管理</h4>
+                <p class="text-xs text-info mt-1">10 个接口</p>
+              </div>
+              <i class="fa fa-list-alt text-info"></i>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 flex items-center justify-between hover:bg-gray-100 transition-colors">
+              <div>
+                <h4 class="font-medium text-dark">支付接口</h4>
+                <p class="text-xs text-info mt-1">6 个接口</p>
+              </div>
+              <i class="fa fa-credit-card text-info"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 接口列表 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-medium text-dark">认证接口</h3>
+            <div class="flex items-center space-x-2">
+              <div class="relative">
+                <input type="text" class="form-input pr-8 py-1 text-sm" placeholder="搜索接口">
+                <i class="fa fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-info"></i>
+              </div>
+              <button class="btn-outline text-sm">
+                <i class="fa fa-download mr-1"></i> 导出
+              </button>
+            </div>
+          </div>
+          
+          <!-- 接口详情 -->
+          <div class="space-y-6">
+            <!-- 登录接口 -->
+            <div id="api-login" class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="bg-gray-50 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="badge badge-success">POST</span>
+                  <h4 class="font-medium text-dark">用户登录</h4>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-edit mr-1"></i> 编辑
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-bug mr-1"></i> 调试
+                  </button>
+                </div>
+              </div>
+              <div class="p-4 space-y-4">
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">接口路径</h5>
+                  <div class="api-path">/api/auth/login</div>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">接口描述</h5>
+                  <p class="text-sm text-info">用户登录接口，用于获取访问令牌</p>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">请求参数</h5>
+                  <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                      <thead>
+                        <tr>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">参数名</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">类型</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">必填</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">描述</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">示例值</th>
+                        </tr>
+                      </thead>
+                      <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                          <td class="px-4 py-2 text-sm text-dark">username</td>
+                          <td class="px-4 py-2 text-sm text-info">string</td>
+                          <td class="px-4 py-2 text-sm text-success">是</td>
+                          <td class="px-4 py-2 text-sm text-info">用户名</td>
+                          <td class="px-4 py-2 text-sm text-info">admin</td>
+                        </tr>
+                        <tr>
+                          <td class="px-4 py-2 text-sm text-dark">password</td>
+                          <td class="px-4 py-2 text-sm text-info">string</td>
+                          <td class="px-4 py-2 text-sm text-success">是</td>
+                          <td class="px-4 py-2 text-sm text-info">密码</td>
+                          <td class="px-4 py-2 text-sm text-info">123456</td>
+                        </tr>
+                        <tr>
+                          <td class="px-4 py-2 text-sm text-dark">remember</td>
+                          <td class="px-4 py-2 text-sm text-info">boolean</td>
+                          <td class="px-4 py-2 text-sm text-info">否</td>
+                          <td class="px-4 py-2 text-sm text-info">是否记住登录状态</td>
+                          <td class="px-4 py-2 text-sm text-info">false</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">请求示例</h5>
+                  <div class="code-block">
+                    {
+                      "username": "admin",
+                      "password": "123456",
+                      "remember": false
+                    }
+                  </div>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">返回格式</h5>
+                  <div class="code-block">
+                    {
+                      "code": 200,
+                      "message": "success",
+                      "data": {
+                        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+                        "user": {
+                          "id": 1,
+                          "username": "admin",
+                          "name": "管理员"
+                        }
+                      }
+                    }
+                  </div>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">错误码</h5>
+                  <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                      <thead>
+                        <tr>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">错误码</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">描述</th>
+                        </tr>
+                      </thead>
+                      <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                          <td class="px-4 py-2 text-sm text-dark">400</td>
+                          <td class="px-4 py-2 text-sm text-info">参数错误</td>
+                        </tr>
+                        <tr>
+                          <td class="px-4 py-2 text-sm text-dark">401</td>
+                          <td class="px-4 py-2 text-sm text-info">用户名或密码错误</td>
+                        </tr>
+                        <tr>
+                          <td class="px-4 py-2 text-sm text-dark">500</td>
+                          <td class="px-4 py-2 text-sm text-info">服务器内部错误</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 登出接口 -->
+            <div id="api-logout" class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="bg-gray-50 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="badge badge-info">POST</span>
+                  <h4 class="font-medium text-dark">用户登出</h4>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-edit mr-1"></i> 编辑
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-bug mr-1"></i> 调试
+                  </button>
+                </div>
+              </div>
+              <div class="p-4 space-y-4">
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">接口路径</h5>
+                  <div class="api-path">/api/auth/logout</div>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">接口描述</h5>
+                  <p class="text-sm text-info">用户登出接口，用于销毁访问令牌</p>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">请求参数</h5>
+                  <p class="text-sm text-info">无</p>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">返回格式</h5>
+                  <div class="code-block">
+                    {
+                      "code": 200,
+                      "message": "success",
+                      "data": null
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 刷新令牌接口 -->
+            <div id="api-refresh" class="border border-gray-200 rounded-lg overflow-hidden">
+              <div class="bg-gray-50 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <span class="badge badge-info">POST</span>
+                  <h4 class="font-medium text-dark">刷新令牌</h4>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button class="text-primary hover:underline text-sm">
+                    <i class="fa fa-edit mr-1"></i> 编辑
+                  </button>
+                  <button class="text-info hover:underline text-sm">
+                    <i class="fa fa-bug mr-1"></i> 调试
+                  </button>
+                </div>
+              </div>
+              <div class="p-4 space-y-4">
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">接口路径</h5>
+                  <div class="api-path">/api/auth/refresh</div>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">接口描述</h5>
+                  <p class="text-sm text-info">刷新访问令牌接口</p>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">请求参数</h5>
+                  <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                      <thead>
+                        <tr>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">参数名</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">类型</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">必填</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">描述</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-info uppercase tracking-wider">示例值</th>
+                        </tr>
+                      </thead>
+                      <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                          <td class="px-4 py-2 text-sm text-dark">refreshToken</td>
+                          <td class="px-4 py-2 text-sm text-info">string</td>
+                          <td class="px-4 py-2 text-sm text-success">是</td>
+                          <td class="px-4 py-2 text-sm text-info">刷新令牌</td>
+                          <td class="px-4 py-2 text-sm text-info">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div>
+                  <h5 class="text-sm font-medium text-dark mb-2">返回格式</h5>
+                  <div class="code-block">
+                    {
+                      "code": 200,
+                      "message": "success",
+                      "data": {
+                        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+                        "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                      }
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

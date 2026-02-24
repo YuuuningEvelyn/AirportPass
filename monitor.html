@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>接口监控 - 接口管理平台</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#4080FF',
+            success: '#00B42A',
+            warning: '#FF7D00',
+            danger: '#F53F3F',
+            info: '#86909C',
+            light: '#F2F3F5',
+            dark: '#1D2129',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-4 border-primary;
+      }
+      .card-shadow {
+        @apply shadow-sm hover:shadow-md transition-shadow duration-300;
+      }
+      .btn-primary {
+        @apply bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors duration-300;
+      }
+      .btn-secondary {
+        @apply bg-white text-primary border border-primary px-4 py-2 rounded-md hover:bg-primary/5 transition-colors duration-300;
+      }
+      .btn-outline {
+        @apply bg-white text-dark border border-gray-300 px-4 py-2 rounded-md hover:bg-gray-50 transition-colors duration-300;
+      }
+      .form-input {
+        @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
+      }
+      .form-label {
+        @apply block text-sm font-medium text-dark mb-1;
+      }
+      .badge {
+        @apply px-2 py-1 text-xs rounded-full;
+      }
+      .badge-success {
+        @apply bg-success/10 text-success;
+      }
+      .badge-warning {
+        @apply bg-warning/10 text-warning;
+      }
+      .badge-danger {
+        @apply bg-danger/10 text-danger;
+      }
+      .badge-info {
+        @apply bg-info/10 text-info;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen flex flex-col">
+  <!-- 顶部导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
+          <i class="fa fa-rocket text-white"></i>
+        </div>
+        <h1 class="text-xl font-semibold text-dark">接口管理平台</h1>
+      </div>
+      <div class="flex items-center space-x-6">
+        <div class="relative">
+          <button class="flex items-center space-x-1 text-info hover:text-primary transition-colors">
+            <i class="fa fa-bell-o"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-danger rounded-full flex items-center justify-center text-white text-xs">3</span>
+          </button>
+        </div>
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+            <i class="fa fa-user text-info"></i>
+          </div>
+          <span class="text-sm font-medium">管理员</span>
+          <i class="fa fa-angle-down text-xs text-info"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- 侧边栏 -->
+    <aside class="w-64 bg-white shadow-sm flex-shrink-0 overflow-y-auto">
+      <nav class="py-4">
+        <div class="px-4 mb-2 text-xs font-semibold text-info uppercase tracking-wider">
+          主导航
+        </div>
+        <ul>
+          <li>
+            <a href="index.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-dashboard w-5 mr-3"></i>
+              <span>仪表盘</span>
+            </a>
+          </li>
+          <li>
+            <a href="monitor.html" class="sidebar-item-active flex items-center px-4 py-3 text-sm">
+              <i class="fa fa-line-chart w-5 mr-3"></i>
+              <span>接口监控</span>
+            </a>
+          </li>
+          <li>
+            <a href="error-list.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-exclamation-triangle w-5 mr-3 text-danger"></i>
+              <span>异常列表</span>
+            </a>
+          </li>
+          <li>
+            <a href="docs.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-file-text-o w-5 mr-3"></i>
+              <span>接口文档</span>
+            </a>
+          </li>
+          <li>
+            <a href="debug.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-bug w-5 mr-3"></i>
+              <span>接口调试</span>
+            </a>
+          </li>
+
+        </ul>
+        
+
+      </nav>
+    </aside>
+
+    <!-- 内容区域 -->
+    <main class="flex-1 overflow-y-auto bg-gray-50 p-6">
+      <!-- 接口监控页面 -->
+      <div id="api-monitor" class="space-y-6">
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold text-dark">接口监控</h2>
+          <div class="flex items-center space-x-2">
+            <button class="btn-primary text-sm">
+              <i class="fa fa-plus mr-1"></i> 创建API
+            </button>
+            <div class="relative">
+              <select class="form-input pr-8 py-1 text-sm">
+                <option>最近24小时</option>
+                <option>最近7天</option>
+                <option>最近30天</option>
+              </select>
+              <i class="fa fa-angle-down absolute right-3 top-1/2 transform -translate-y-1/2 text-info"></i>
+            </div>
+            <button id="alert-settings-btn" class="btn-secondary text-sm">
+              <i class="fa fa-bell-o mr-1"></i> 预警设置
+            </button>
+            <button class="btn-primary text-sm">
+              <i class="fa fa-refresh mr-1"></i> 刷新
+            </button>
+          </div>
+        </div>
+
+        <!-- 筛选和搜索 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div>
+              <label class="form-label">接口名称</label>
+              <input type="text" class="form-input" placeholder="请输入接口名称">
+            </div>
+            <div>
+              <label class="form-label">接口类型</label>
+              <select class="form-input">
+                <option>全部</option>
+                <option>认证接口</option>
+                <option>用户接口</option>
+                <option>商品接口</option>
+                <option>订单接口</option>
+                <option>支付接口</option>
+                <option>库存接口</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">状态</label>
+              <select class="form-input">
+                <option>全部</option>
+                <option>正常</option>
+                <option>异常</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">错误类型</label>
+              <select class="form-input">
+                <option>全部</option>
+                <option>参数错误</option>
+                <option>未授权</option>
+                <option>权限不足</option>
+                <option>接口不存在</option>
+                <option>服务器错误</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button class="btn-primary w-full">
+                <i class="fa fa-search mr-1"></i> 搜索
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 接口列表 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead>
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">接口类型</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">接口名称</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">路径</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">方法</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">调用次数</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">成功率</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">平均响应时间</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">状态</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">预警状态</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">操作</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-4 py-3 text-sm text-info">认证接口</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">用户登录</td>
+                  <td class="px-4 py-3 text-sm text-info">/api/auth/login</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">POST</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">1,258</td>
+                  <td class="px-4 py-3 text-sm text-success">99.8%</td>
+                  <td class="px-4 py-3 text-sm text-info">85ms</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">正常</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">正常</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="api-detail.html" class="text-primary hover:underline mr-2">详情</a>
+                    <a href="docs.html#api-login" class="text-info hover:underline">文档</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm text-info">用户接口</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">获取用户信息</td>
+                  <td class="px-4 py-3 text-sm text-info">/api/user/info</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-info">GET</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">986</td>
+                  <td class="px-4 py-3 text-sm text-success">99.5%</td>
+                  <td class="px-4 py-3 text-sm text-info">102ms</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">正常</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">正常</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="api-detail.html" class="text-primary hover:underline mr-2">详情</a>
+                    <a href="docs.html" class="text-info hover:underline">文档</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm text-info">商品接口</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">商品列表</td>
+                  <td class="px-4 py-3 text-sm text-info">/api/products</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-info">GET</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">872</td>
+                  <td class="px-4 py-3 text-sm text-success">99.3%</td>
+                  <td class="px-4 py-3 text-sm text-info">156ms</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">正常</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">正常</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="api-detail.html" class="text-primary hover:underline mr-2">详情</a>
+                    <a href="docs.html" class="text-info hover:underline">文档</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm text-info">订单接口</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">订单创建</td>
+                  <td class="px-4 py-3 text-sm text-info">/api/orders</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">POST</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">745</td>
+                  <td class="px-4 py-3 text-sm text-warning">98.7%</td>
+                  <td class="px-4 py-3 text-sm text-info">210ms</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-warning">警告</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-warning">警告</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="api-detail.html" class="text-primary hover:underline mr-2">详情</a>
+                    <a href="docs.html" class="text-info hover:underline">文档</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm text-info">支付接口</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">支付接口</td>
+                  <td class="px-4 py-3 text-sm text-info">/api/payments</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-success">POST</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">632</td>
+                  <td class="px-4 py-3 text-sm text-warning">98.5%</td>
+                  <td class="px-4 py-3 text-sm text-info">189ms</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-warning">警告</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-warning">警告</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="api-detail.html" class="text-primary hover:underline mr-2">详情</a>
+                    <a href="docs.html" class="text-info hover:underline">文档</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm text-info">库存接口</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">库存管理</td>
+                  <td class="px-4 py-3 text-sm text-info">/api/inventory</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-info">GET</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">458</td>
+                  <td class="px-4 py-3 text-sm text-danger">95.2%</td>
+                  <td class="px-4 py-3 text-sm text-info">256ms</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-danger">异常</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-danger">严重</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="api-detail.html" class="text-primary hover:underline mr-2">详情</a>
+                    <a href="docs.html" class="text-info hover:underline">文档</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- 分页 -->
+          <div class="flex items-center justify-between mt-6">
+            <div class="text-sm text-info">
+              显示 1-6 条，共 248 条
+            </div>
+            <div class="flex items-center space-x-1">
+              <button class="btn-outline px-3 py-1 text-sm disabled:opacity-50" disabled>
+                <i class="fa fa-angle-left"></i>
+              </button>
+              <button class="btn-primary px-3 py-1 text-sm">1</button>
+              <button class="btn-outline px-3 py-1 text-sm">2</button>
+              <button class="btn-outline px-3 py-1 text-sm">3</button>
+              <button class="btn-outline px-3 py-1 text-sm">...</button>
+              <button class="btn-outline px-3 py-1 text-sm">42</button>
+              <button class="btn-outline px-3 py-1 text-sm">
+                <i class="fa fa-angle-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 预警设置模态框 -->
+    <div id="alert-settings-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+      <div class="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+          <h3 class="text-lg font-medium text-dark">预警设置</h3>
+          <button id="close-alert-settings" class="text-info hover:text-danger transition-colors">
+            <i class="fa fa-times text-xl"></i>
+          </button>
+        </div>
+        <div class="p-6">
+          <div class="mb-8">
+            <h4 class="text-base font-medium text-dark mb-4">预警规则设置</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">失败率阈值</label>
+                <div class="flex items-center">
+                  <input type="number" class="form-input" placeholder="输入阈值" value="10">
+                  <span class="ml-2 text-info">%</span>
+                </div>
+                <p class="text-xs text-info mt-1">连续5分钟失败率超过此值触发预警</p>
+              </div>
+              <div>
+                <label class="form-label">响应时间阈值</label>
+                <div class="flex items-center">
+                  <input type="number" class="form-input" placeholder="输入阈值" value="500">
+                  <span class="ml-2 text-info">ms</span>
+                </div>
+                <p class="text-xs text-info mt-1">平均响应时间超过此值触发预警</p>
+              </div>
+              <div>
+                <label class="form-label">错误类型触发</label>
+                <select class="form-input">
+                  <option>所有错误类型</option>
+                  <option>参数错误</option>
+                  <option>未授权</option>
+                  <option>权限不足</option>
+                  <option>接口不存在</option>
+                  <option>服务器错误</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">预警级别</label>
+                <select class="form-input">
+                  <option>严重</option>
+                  <option>警告</option>
+                  <option>注意</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-8">
+            <h4 class="text-base font-medium text-dark mb-4">通知方式配置</h4>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <input type="checkbox" id="sms-notification" class="w-4 h-4 text-primary" checked>
+                <label for="sms-notification" class="ml-2 text-sm text-dark">短信通知</label>
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="email-notification" class="w-4 h-4 text-primary" checked>
+                <label for="email-notification" class="ml-2 text-sm text-dark">邮件通知</label>
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="system-notification" class="w-4 h-4 text-primary" checked>
+                <label for="system-notification" class="ml-2 text-sm text-dark">系统内通知</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-8">
+            <h4 class="text-base font-medium text-dark mb-4">联系人管理</h4>
+            <div class="mb-4">
+              <button class="btn-secondary text-sm mb-4">
+                <i class="fa fa-plus mr-1"></i> 添加联系人
+              </button>
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                  <thead>
+                    <tr>
+                      <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">姓名</th>
+                      <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">手机号</th>
+                      <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">邮箱</th>
+                      <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">分组</th>
+                      <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-gray-200">
+                    <tr>
+                      <td class="px-4 py-2 text-sm text-dark">张三</td>
+                      <td class="px-4 py-2 text-sm text-info">138****1234</td>
+                      <td class="px-4 py-2 text-sm text-info">zhangsan@example.com</td>
+                      <td class="px-4 py-2 text-sm text-info">核心运维组</td>
+                      <td class="px-4 py-2 text-sm">
+                        <a href="#" class="text-primary hover:underline mr-2">编辑</a>
+                        <a href="#" class="text-danger hover:underline">删除</a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2 text-sm text-dark">李四</td>
+                      <td class="px-4 py-2 text-sm text-info">139****5678</td>
+                      <td class="px-4 py-2 text-sm text-info">lisi@example.com</td>
+                      <td class="px-4 py-2 text-sm text-info">基础运维组</td>
+                      <td class="px-4 py-2 text-sm">
+                        <a href="#" class="text-primary hover:underline mr-2">编辑</a>
+                        <a href="#" class="text-danger hover:underline">删除</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="text-base font-medium text-dark mb-4">预警历史记录</h4>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead>
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">时间</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">接口</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">预警原因</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">级别</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">状态</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">操作</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                  <tr>
+                    <td class="px-4 py-2 text-sm text-info">2026-02-06 14:32</td>
+                    <td class="px-4 py-2 text-sm text-dark">库存管理</td>
+                    <td class="px-4 py-2 text-sm text-info">失败率超过10%</td>
+                    <td class="px-4 py-2 text-sm">
+                      <span class="badge badge-danger">严重</span>
+                    </td>
+                    <td class="px-4 py-2 text-sm">
+                      <span class="badge badge-warning">处理中</span>
+                    </td>
+                    <td class="px-4 py-2 text-sm">
+                      <a href="#" class="text-primary hover:underline">查看</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2 text-sm text-info">2026-02-06 13:15</td>
+                    <td class="px-4 py-2 text-sm text-dark">订单创建</td>
+                    <td class="px-4 py-2 text-sm text-info">响应时间过长</td>
+                    <td class="px-4 py-2 text-sm">
+                      <span class="badge badge-warning">警告</span>
+                    </td>
+                    <td class="px-4 py-2 text-sm">
+                      <span class="badge badge-success">已处理</span>
+                    </td>
+                    <td class="px-4 py-2 text-sm">
+                      <a href="#" class="text-primary hover:underline">查看</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 border-t border-gray-200 flex items-center justify-end space-x-3">
+          <button class="btn-outline">取消</button>
+          <button class="btn-primary">保存设置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 接口详情模态框 -->
+    <div id="api-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+          <div class="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+              <h3 class="text-lg font-medium text-dark">接口详情 - 用户登录</h3>
+              <button class="text-info hover:text-dark">
+                <i class="fa fa-times"></i>
+              </button>
+            </div>
+            <div class="p-6 space-y-6">
+              <!-- 基本信息 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">基本信息</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="form-label">接口名称</label>
+                    <p class="text-sm text-info">用户登录</p>
+                  </div>
+                  <div>
+                    <label class="form-label">接口路径</label>
+                    <p class="text-sm text-info">/api/auth/login</p>
+                  </div>
+                  <div>
+                    <label class="form-label">请求方法</label>
+                    <p class="text-sm text-info">POST</p>
+                  </div>
+                  <div>
+                    <label class="form-label">创建时间</label>
+                    <p class="text-sm text-info">2026-01-01 10:00:00</p>
+                  </div>
+                  <div>
+                    <label class="form-label">更新时间</label>
+                    <p class="text-sm text-info">2026-02-01 15:30:00</p>
+                  </div>
+                  <div>
+                    <label class="form-label">状态</label>
+                    <span class="badge badge-success">正常</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 性能指标 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">性能指标</h4>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div class="bg-gray-50 p-4 rounded-md">
+                    <p class="text-sm text-info mb-1">今日调用量</p>
+                    <p class="text-xl font-semibold text-dark">1,258</p>
+                  </div>
+                  <div class="bg-gray-50 p-4 rounded-md">
+                    <p class="text-sm text-info mb-1">成功率</p>
+                    <p class="text-xl font-semibold text-success">99.8%</p>
+                  </div>
+                  <div class="bg-gray-50 p-4 rounded-md">
+                    <p class="text-sm text-info mb-1">平均响应时间</p>
+                    <p class="text-xl font-semibold text-dark">85ms</p>
+                  </div>
+                  <div class="bg-gray-50 p-4 rounded-md">
+                    <p class="text-sm text-info mb-1">最大响应时间</p>
+                    <p class="text-xl font-semibold text-warning">156ms</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 响应时间趋势 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">响应时间趋势</h4>
+                <div class="h-64">
+                  <canvas id="responseTimeChart"></canvas>
+                </div>
+              </div>
+
+              <!-- 错误分布 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">错误分布</h4>
+                <div class="h-64">
+                  <canvas id="errorDistributionChart"></canvas>
+                </div>
+              </div>
+
+              <!-- 最近调用记录 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">最近调用记录</h4>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                      <tr>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">时间</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">请求参数</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">返回结果</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">响应时间</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">状态</th>
+                      </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                      <tr>
+                        <td class="px-4 py-3 text-sm text-info">2026-02-06 14:30:00</td>
+                        <td class="px-4 py-3 text-sm text-info">{"username": "test", "password": "***"}</td>
+                        <td class="px-4 py-3 text-sm text-info">{"code": 200, "data": {"token": "***"}, "message": "success"}</td>
+                        <td class="px-4 py-3 text-sm text-info">78ms</td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                          <span class="badge badge-success">成功</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 text-sm text-info">2026-02-06 14:29:30</td>
+                        <td class="px-4 py-3 text-sm text-info">{"username": "test", "password": "***"}</td>
+                        <td class="px-4 py-3 text-sm text-info">{"code": 200, "data": {"token": "***"}, "message": "success"}</td>
+                        <td class="px-4 py-3 text-sm text-info">82ms</td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                          <span class="badge badge-success">成功</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 text-sm text-info">2026-02-06 14:28:15</td>
+                        <td class="px-4 py-3 text-sm text-info">{"username": "test", "password": "***"}</td>
+                        <td class="px-4 py-3 text-sm text-info">{"code": 400, "message": "密码错误"}</td>
+                        <td class="px-4 py-3 text-sm text-info">65ms</td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                          <span class="badge badge-danger">失败</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-end p-6 border-t border-gray-200 space-x-2">
+              <button class="btn-outline">关闭</button>
+              <button class="btn-primary">导出数据</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 创建API模态框 -->
+        <div id="create-api-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+          <div class="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+              <h3 class="text-lg font-medium text-dark">创建新API</h3>
+              <button class="text-info hover:text-dark">
+                <i class="fa fa-times"></i>
+              </button>
+            </div>
+            <div class="p-6 space-y-6">
+              <!-- 基本信息 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">基本信息</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="form-label">接口名称 *</label>
+                    <input type="text" class="form-input" placeholder="请输入接口名称">
+                  </div>
+                  <div>
+                    <label class="form-label">接口路径 *</label>
+                    <input type="text" class="form-input" placeholder="请输入接口路径，如 /api/user/info">
+                  </div>
+                  <div>
+                    <label class="form-label">请求方法 *</label>
+                    <select class="form-input">
+                      <option>GET</option>
+                      <option>POST</option>
+                      <option>PUT</option>
+                      <option>DELETE</option>
+                      <option>PATCH</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">接口分类</label>
+                    <select class="form-input">
+                      <option>认证接口</option>
+                      <option>用户管理</option>
+                      <option>商品管理</option>
+                      <option>订单管理</option>
+                      <option>支付接口</option>
+                      <option>其他</option>
+                    </select>
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="form-label">接口描述</label>
+                    <textarea class="form-input" rows="3" placeholder="请输入接口描述"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 请求参数 -->
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-base font-medium text-dark">请求参数</h4>
+                  <button class="btn-outline text-sm">
+                    <i class="fa fa-plus mr-1"></i> 添加参数
+                  </button>
+                </div>
+                <div class="space-y-4">
+                  <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div>
+                      <label class="form-label">参数名</label>
+                      <input type="text" class="form-input" placeholder="参数名">
+                    </div>
+                    <div>
+                      <label class="form-label">类型</label>
+                      <select class="form-input">
+                        <option>string</option>
+                        <option>number</option>
+                        <option>boolean</option>
+                        <option>object</option>
+                        <option>array</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="form-label">必填</label>
+                      <select class="form-input">
+                        <option>否</option>
+                        <option>是</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="form-label">描述</label>
+                      <input type="text" class="form-input" placeholder="参数描述">
+                    </div>
+                    <div class="flex items-end">
+                      <button class="btn-outline text-sm w-full">
+                        <i class="fa fa-trash mr-1"></i> 删除
+                      </button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div>
+                      <label class="form-label">参数名</label>
+                      <input type="text" class="form-input" placeholder="参数名">
+                    </div>
+                    <div>
+                      <label class="form-label">类型</label>
+                      <select class="form-input">
+                        <option>string</option>
+                        <option>number</option>
+                        <option>boolean</option>
+                        <option>object</option>
+                        <option>array</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="form-label">必填</label>
+                      <select class="form-input">
+                        <option>否</option>
+                        <option>是</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="form-label">描述</label>
+                      <input type="text" class="form-input" placeholder="参数描述">
+                    </div>
+                    <div class="flex items-end">
+                      <button class="btn-outline text-sm w-full">
+                        <i class="fa fa-trash mr-1"></i> 删除
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 返回格式 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">返回格式</h4>
+                <div>
+                  <label class="form-label">成功返回格式</label>
+                  <textarea class="form-input" rows="5" placeholder="请输入成功返回格式，如 {\"code\": 200, \"message\": \"success\", \"data\": {}}"></textarea>
+                </div>
+                <div class="mt-4">
+                  <label class="form-label">失败返回格式</label>
+                  <textarea class="form-input" rows="3" placeholder="请输入失败返回格式，如 {\"code\": 400, \"message\": \"参数错误\"}"></textarea>
+                </div>
+              </div>
+
+              <!-- 错误码 -->
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-base font-medium text-dark">错误码</h4>
+                  <button class="btn-outline text-sm">
+                    <i class="fa fa-plus mr-1"></i> 添加错误码
+                  </button>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                      <tr>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">错误码</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">描述</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                      <tr>
+                        <td class="px-4 py-3">
+                          <input type="text" class="form-input" placeholder="错误码">
+                        </td>
+                        <td class="px-4 py-3">
+                          <input type="text" class="form-input" placeholder="错误描述">
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                          <button class="text-danger hover:underline">
+                            <i class="fa fa-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3">
+                          <input type="text" class="form-input" placeholder="错误码">
+                        </td>
+                        <td class="px-4 py-3">
+                          <input type="text" class="form-input" placeholder="错误描述">
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                          <button class="text-danger hover:underline">
+                            <i class="fa fa-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 高级设置 -->
+              <div>
+                <h4 class="text-base font-medium text-dark mb-4">高级设置</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="form-label">超时时间 (ms)</label>
+                    <input type="number" class="form-input" placeholder="请输入超时时间，默认 30000">
+                  </div>
+                  <div>
+                    <label class="form-label">状态</label>
+                    <select class="form-input">
+                      <option>启用</option>
+                      <option>禁用</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">定时请求时间</label>
+                    <input type="time" class="form-input" placeholder="请输入定时请求时间">
+                  </div>
+                  <div>
+                    <label class="form-label">定时时间间隔 (s)</label>
+                    <input type="number" class="form-input" placeholder="请输入定时时间间隔，默认 60">
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="form-label">备注</label>
+                    <textarea class="form-input" rows="2" placeholder="请输入备注信息"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-end p-6 border-t border-gray-200 space-x-2">
+              <button class="btn-outline">取消</button>
+              <button class="btn-primary">保存并创建</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+<script>
+  // 初始化图表
+  document.addEventListener('DOMContentLoaded', function() {
+    // 响应时间趋势图表
+    const responseTimeCtx = document.getElementById('responseTimeChart').getContext('2d');
+    const responseTimeChart = new Chart(responseTimeCtx, {
+      type: 'line',
+      data: {
+        labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+        datasets: [
+          {
+            label: '平均响应时间',
+            data: [80, 85, 90, 82, 78, 85, 88, 85],
+            borderColor: '#165DFF',
+            backgroundColor: 'rgba(22, 93, 255, 0.1)',
+            tension: 0.4,
+            fill: true
+          },
+          {
+            label: '最大响应时间',
+            data: [120, 130, 140, 125, 115, 135, 145, 156],
+            borderColor: '#FF7D00',
+            backgroundColor: 'rgba(255, 125, 0, 0.1)',
+            tension: 0.4,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            title: {
+              display: true,
+              text: '响应时间 (ms)'
+            }
+          }
+        }
+      }
+    });
+
+    // 错误分布图表
+    const errorDistributionCtx = document.getElementById('errorDistributionChart').getContext('2d');
+    const errorDistributionChart = new Chart(errorDistributionCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['参数错误', '未授权', '其他错误'],
+        datasets: [
+          {
+            data: [60, 30, 10],
+            backgroundColor: [
+              '#FF7D00',
+              '#FFB800',
+              '#86909C'
+            ],
+            borderWidth: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right',
+          }
+        }
+      }
+    });
+
+    // 处理创建API按钮点击事件
+    const createApiBtn = document.querySelector('button:has(.fa-plus)');
+    const createApiModal = document.getElementById('create-api-modal');
+    const closeCreateApiModal = createApiModal.querySelector('.fa-times').parentElement;
+    const cancelCreateApi = createApiModal.querySelector('.btn-outline');
+    const saveCreateApi = createApiModal.querySelector('.btn-primary');
+
+    if (createApiBtn) {
+      createApiBtn.addEventListener('click', function() {
+        createApiModal.style.display = 'flex';
+      });
+    }
+
+    if (closeCreateApiModal) {
+      closeCreateApiModal.addEventListener('click', function() {
+        createApiModal.style.display = 'none';
+      });
+    }
+
+    if (cancelCreateApi) {
+      cancelCreateApi.addEventListener('click', function() {
+        createApiModal.style.display = 'none';
+      });
+    }
+
+    if (saveCreateApi) {
+      saveCreateApi.addEventListener('click', function() {
+        // 模拟保存操作
+        alert('API创建成功！');
+        createApiModal.style.display = 'none';
+      });
+    }
+
+    // 处理接口详情模态框
+    const apiDetailModal = document.getElementById('api-detail-modal');
+    if (apiDetailModal) {
+      const closeApiDetailModal = apiDetailModal.querySelector('.fa-times').parentElement;
+      const cancelApiDetail = apiDetailModal.querySelector('.btn-outline');
+
+      if (closeApiDetailModal) {
+        closeApiDetailModal.addEventListener('click', function() {
+          apiDetailModal.style.display = 'none';
+        });
+      }
+
+      if (cancelApiDetail) {
+        cancelApiDetail.addEventListener('click', function() {
+          apiDetailModal.style.display = 'none';
+        });
+      }
+    }
+
+    // 处理预警设置模态框
+    const alertSettingsBtn = document.getElementById('alert-settings-btn');
+    const alertSettingsModal = document.getElementById('alert-settings-modal');
+    if (alertSettingsModal) {
+      const closeAlertSettingsModal = alertSettingsModal.querySelector('.fa-times').parentElement;
+      const cancelAlertSettings = alertSettingsModal.querySelector('.btn-outline');
+      const saveAlertSettings = alertSettingsModal.querySelector('.btn-primary');
+
+      if (alertSettingsBtn) {
+        alertSettingsBtn.addEventListener('click', function() {
+          alertSettingsModal.style.display = 'flex';
+        });
+      }
+
+      if (closeAlertSettingsModal) {
+        closeAlertSettingsModal.addEventListener('click', function() {
+          alertSettingsModal.style.display = 'none';
+        });
+      }
+
+      if (cancelAlertSettings) {
+        cancelAlertSettings.addEventListener('click', function() {
+          alertSettingsModal.style.display = 'none';
+        });
+      }
+
+      if (saveAlertSettings) {
+        saveAlertSettings.addEventListener('click', function() {
+          // 模拟保存操作
+          alert('预警设置保存成功！');
+          alertSettingsModal.style.display = 'none';
+        });
+      }
+    }
+  });
+</script>
+</html>

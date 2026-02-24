@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>接口管理平台</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#4080FF',
+            success: '#00B42A',
+            warning: '#FF7D00',
+            danger: '#F53F3F',
+            info: '#86909C',
+            light: '#F2F3F5',
+            dark: '#1D2129',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-4 border-primary;
+      }
+      .card-shadow {
+        @apply shadow-sm hover:shadow-md transition-shadow duration-300;
+      }
+      .btn-primary {
+        @apply bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors duration-300;
+      }
+      .btn-secondary {
+        @apply bg-white text-primary border border-primary px-4 py-2 rounded-md hover:bg-primary/5 transition-colors duration-300;
+      }
+      .btn-outline {
+        @apply bg-white text-dark border border-gray-300 px-4 py-2 rounded-md hover:bg-gray-50 transition-colors duration-300;
+      }
+      .form-input {
+        @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
+      }
+      .form-label {
+        @apply block text-sm font-medium text-dark mb-1;
+      }
+      .badge {
+        @apply px-2 py-1 text-xs rounded-full;
+      }
+      .badge-success {
+        @apply bg-success/10 text-success;
+      }
+      .badge-warning {
+        @apply bg-warning/10 text-warning;
+      }
+      .badge-danger {
+        @apply bg-danger/10 text-danger;
+      }
+      .badge-info {
+        @apply bg-info/10 text-info;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark min-h-screen flex flex-col">
+  <!-- 顶部导航栏 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
+          <i class="fa fa-rocket text-white"></i>
+        </div>
+        <h1 class="text-xl font-semibold text-dark">接口管理平台</h1>
+      </div>
+      <div class="flex items-center space-x-6">
+        <div class="relative">
+          <button class="flex items-center space-x-1 text-info hover:text-primary transition-colors">
+            <i class="fa fa-bell-o"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-danger rounded-full flex items-center justify-center text-white text-xs">3</span>
+          </button>
+        </div>
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+            <i class="fa fa-user text-info"></i>
+          </div>
+          <span class="text-sm font-medium">管理员</span>
+          <i class="fa fa-angle-down text-xs text-info"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- 侧边栏 -->
+    <aside class="w-64 bg-white shadow-sm flex-shrink-0 overflow-y-auto">
+      <nav class="py-4">
+        <div class="px-4 mb-2 text-xs font-semibold text-info uppercase tracking-wider">
+          主导航
+        </div>
+        <ul>
+          <li>
+            <a href="#dashboard" class="sidebar-item-active flex items-center px-4 py-3 text-sm">
+              <i class="fa fa-dashboard w-5 mr-3"></i>
+              <span>仪表盘</span>
+            </a>
+          </li>
+          <li>
+            <a href="monitor.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-line-chart w-5 mr-3"></i>
+              <span>接口监控</span>
+            </a>
+          </li>
+          <li>
+            <a href="error-list.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-exclamation-triangle w-5 mr-3 text-danger"></i>
+              <span>异常列表</span>
+            </a>
+          </li>
+          <li>
+            <a href="docs.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-file-text-o w-5 mr-3"></i>
+              <span>接口文档</span>
+            </a>
+          </li>
+          <li>
+            <a href="debug.html" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+              <i class="fa fa-bug w-5 mr-3"></i>
+              <span>接口调试</span>
+            </a>
+          </li>
+
+        </ul>
+        
+
+      </nav>
+    </aside>
+
+    <!-- 内容区域 -->
+    <main class="flex-1 overflow-y-auto bg-gray-50 p-6">
+      <!-- 仪表盘页面 -->
+      <div id="dashboard" class="space-y-6">
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold text-dark">仪表盘</h2>
+          <div class="flex items-center space-x-2">
+            <div class="relative">
+              <select class="form-input pr-8 py-1 text-sm">
+                <option>最近24小时</option>
+                <option>最近7天</option>
+                <option>最近30天</option>
+              </select>
+              <i class="fa fa-angle-down absolute right-3 top-1/2 transform -translate-y-1/2 text-info"></i>
+            </div>
+            <button class="btn-primary text-sm">
+              <i class="fa fa-refresh mr-1"></i> 刷新
+            </button>
+          </div>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-medium text-info">总接口数</h3>
+              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                <i class="fa fa-link text-primary"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="text-3xl font-semibold text-dark">248</p>
+                <p class="text-xs text-success mt-1 flex items-center">
+                  <i class="fa fa-arrow-up mr-1"></i> 12.5% 较昨日
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-medium text-info">今日调用量</h3>
+              <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                <i class="fa fa-bar-chart text-success"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="text-3xl font-semibold text-dark">12,589</p>
+                <p class="text-xs text-success mt-1 flex items-center">
+                  <i class="fa fa-arrow-up mr-1"></i> 8.3% 较昨日
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-medium text-info">平均响应时间</h3>
+              <div class="w-10 h-10 bg-warning/10 rounded-full flex items-center justify-center">
+                <i class="fa fa-clock-o text-warning"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="text-3xl font-semibold text-dark">128ms</p>
+                <p class="text-xs text-danger mt-1 flex items-center">
+                  <i class="fa fa-arrow-up mr-1"></i> 3.2% 较昨日
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-medium text-info">成功率</h3>
+              <div class="w-10 h-10 bg-danger/10 rounded-full flex items-center justify-center">
+                <i class="fa fa-check-circle text-danger"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="text-3xl font-semibold text-dark">99.2%</p>
+                <p class="text-xs text-success mt-1 flex items-center">
+                  <i class="fa fa-arrow-up mr-1"></i> 0.5% 较昨日
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 接口调用趋势 -->
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <h3 class="text-base font-medium text-dark mb-4">接口调用趋势</h3>
+            <div class="h-80">
+              <canvas id="apiCallTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 接口成功率 -->
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <h3 class="text-base font-medium text-dark mb-4">接口成功率</h3>
+            <div class="h-80">
+              <canvas id="apiSuccessRateChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 错误分布和热门接口 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 错误分布 -->
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <h3 class="text-base font-medium text-dark mb-4">错误分布</h3>
+            <div class="h-80">
+              <canvas id="errorDistributionChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 热门接口 -->
+          <div class="bg-white rounded-lg p-6 card-shadow">
+            <h3 class="text-base font-medium text-dark mb-4">热门接口</h3>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead>
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">接口名称</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">调用次数</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">平均响应时间</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">成功率</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                  <tr>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">用户登录</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">1,258</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">85ms</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="badge badge-success">99.8%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">获取用户信息</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">986</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">102ms</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="badge badge-success">99.5%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">商品列表</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">872</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">156ms</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="badge badge-success">99.3%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">订单创建</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">745</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">210ms</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="badge badge-warning">98.7%</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">支付接口</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">632</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-info">189ms</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <span class="badge badge-warning">98.5%</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 最近异常 -->
+        <div class="bg-white rounded-lg p-6 card-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-medium text-dark">最近异常</h3>
+            <a href="#api-monitor" class="text-sm text-primary hover:underline">查看全部</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead>
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">接口名称</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">错误类型</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">错误信息</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">发生时间</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-info uppercase tracking-wider">操作</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">支付接口</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-danger">服务器错误</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">服务器内部错误</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-info">2026-02-06 14:32:18</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="#" class="text-primary hover:underline">查看详情</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">订单创建</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-warning">参数错误</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">参数错误：缺少必填字段</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-info">2026-02-06 13:45:02</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="#" class="text-primary hover:underline">查看详情</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-dark">获取用户信息</td>
+                  <td class="px-4 py-3 whitespace-nowrap">
+                    <span class="badge badge-warning">未授权</span>
+                  </td>
+                  <td class="px-4 py-3 text-sm text-info">未授权访问</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-info">2026-02-06 12:18:35</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm">
+                    <a href="#" class="text-primary hover:underline">查看详情</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+<script>
+  // 初始化图表
+  document.addEventListener('DOMContentLoaded', function() {
+    // 接口调用趋势图表
+    const apiCallTrendCtx = document.getElementById('apiCallTrendChart').getContext('2d');
+    const apiCallTrendChart = new Chart(apiCallTrendCtx, {
+      type: 'line',
+      data: {
+        labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+        datasets: [
+          {
+            label: '调用次数',
+            data: [120, 190, 150, 250, 220, 300, 280, 350],
+            borderColor: '#165DFF',
+            backgroundColor: 'rgba(22, 93, 255, 0.1)',
+            tension: 0.4,
+            fill: true
+          },
+          {
+            label: '错误次数',
+            data: [5, 8, 3, 12, 7, 15, 10, 18],
+            borderColor: '#F53F3F',
+            backgroundColor: 'rgba(245, 63, 63, 0.1)',
+            tension: 0.4,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    // 接口成功率图表
+    const apiSuccessRateCtx = document.getElementById('apiSuccessRateChart').getContext('2d');
+    const apiSuccessRateChart = new Chart(apiSuccessRateCtx, {
+      type: 'line',
+      data: {
+        labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+        datasets: [
+          {
+            label: '成功率',
+            data: [99.5, 99.2, 99.6, 98.8, 99.1, 98.5, 99.0, 98.7],
+            borderColor: '#00B42A',
+            backgroundColor: 'rgba(0, 180, 42, 0.1)',
+            tension: 0.4,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            min: 95,
+            max: 100
+          }
+        }
+      }
+    });
+
+    // 错误分布图表
+    const errorDistributionCtx = document.getElementById('errorDistributionChart').getContext('2d');
+    const errorDistributionChart = new Chart(errorDistributionCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['参数错误', '未授权', '权限不足', '接口不存在', '服务器错误', '其他错误'],
+        datasets: [
+          {
+            data: [35, 20, 15, 10, 15, 5],
+            backgroundColor: [
+              '#FF7D00',
+              '#FFB800',
+              '#165DFF',
+              '#86909C',
+              '#F53F3F',
+              '#00B42A'
+            ],
+            borderWidth: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right',
+          }
+        }
+      }
+    });
+  });
+</script>
+</html>
